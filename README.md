@@ -4,20 +4,28 @@
 
 # The 3 A.M. Shift
 
-One square picture of a cat working the night shift as the cashier of a
-convenience store: a veteran orange tabby in a teal uniform with a paw-print
-name tag, half asleep behind the till at three o'clock, one paw on a coffee
-cup and the other scanning a fish can for a tiny mouse customer who is
-paying with a single coin. Shelves of snacks, a moonlit window and a wall
-clock set the scene; there is no text in the picture.
+One image: a veteran orange tabby cat working the night shift at a
+convenience store. Half-lidded eyes, teal uniform with a paw-print name
+tag, one paw on a steaming coffee cup and the other scanning a fish can
+on the red scanner plate. The wall clock says 3:00, the moon is up
+outside the window, and the only customer is a tiny grey mouse on the
+counter, holding up a gold coin with a cheese wedge beside it.
 
-## Run it
+The picture is drawn entirely in code: `main.py` is a stdlib-only
+hand-written rasterizer (rectangles, ellipses, polygons and thick lines
+on a 2x supersampled canvas, box-downsampled) with its own PNG encoder
+built on `zlib` and `struct`. No image libraries, no randomness, no text
+in the picture - the same 1024x1024 `entry.png` comes out every run.
+
+## Run
 
 ```sh
-python3 main.py
+MAKEFUN_OUTPUT_DIR=/output python3 -P -s main.py
+# writes /output/entry.png (1024x1024)
 ```
 
-`main.py` is standard-library only. It hand-draws the scene as a raster at
-twice the final size, box-downsamples it, and writes a 1024x1024 PNG to
-`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`). The output is
-deterministic and well under the 1 MiB cap.
+`MAKEFUN_OUTPUT_DIR` defaults to `/output` when unset.
+
+Details worth spotting: the till screen glows with a fish icon, the can
+carries a barcode, and the cat's tired sideways glance is aimed straight
+at its smallest customer.
